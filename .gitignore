@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.coverage
+.ruff_cache/
+pairloom-report.html
+.env
+.DS_Store
+Thumbs.db

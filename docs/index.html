@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Pairloom · Change review</title>
+<style>
+:root{--bg:#101214;--ink:#f3f5ef;--muted:#a1aaa9;--rule:#303638;--paper:#191d20;--lime:#d8fa72;--lilac:#b9afff;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+button,a,input{color:inherit;font:inherit}
+button{cursor:pointer;background:transparent;border:1px solid var(--rule);border-radius:6px;padding:7px 13px}
+button:hover{background:#24282b}
+a{text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+main,nav,footer{width:min(1112px,90vw);margin:auto}
+header{border-bottom:1px solid var(--rule)}
+nav,footer,.row,.brand,.chips{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{min-height:71px;padding:10px 0;font:13px var(--mono)}
+.brand{font:700 22px system-ui,sans-serif;letter-spacing:-1px;gap:9px;margin-right:auto}
+.brand svg{width:31px;height:31px}
+nav a{text-decoration:none;margin-left:9px}
+nav a:hover{text-decoration:underline}
+.hero>div{min-width:0}.hero{display:flex;position:relative;isolation:isolate;justify-content:space-between;align-items:center;padding:49px 0 38px;gap:25px}
+.eyebrow,.tag,.id{color:var(--muted);font:12px/1.5 var(--mono);letter-spacing:1px;text-transform:uppercase}
+.eyebrow{color:var(--lime)}
+h1{font-size:clamp(31px,4.2vw,53px);line-height:1.12;letter-spacing:-.047em;margin:13px 0 22px;font-weight:620}
+html[lang=zh] h1{letter-spacing:-.025em}
+.chips{gap:8px;font-size:14px;color:var(--muted)}
+code,.number{font-family:var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.chips code,.proof code{color:var(--ink);background:#25292d;padding:3px 8px;border-radius:4px;font-size:13px}
+#weave{flex:0 1 310px;min-width:220px;width:29%;height:128px}
+.split{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:20px;align-items:stretch}
+.panel{min-width:0;border-radius:12px;border:1px solid var(--rule);background:var(--paper);overflow:hidden}
+.panel>h2,.detailhead{padding:20px 24px;border-bottom:1px solid var(--rule)}
+h2,h3{font-weight:580;letter-spacing:-.02em;font-size:18px;line-height:1.4;margin:0}
+h2 .id,.right{margin-left:auto}
+#choices{max-height:516px;overflow:auto}
+.option{padding:18px 21px;width:100%;display:grid;align-items:center;gap:7px 14px;grid-template-columns:auto minmax(0,1fr) auto;text-align:left;border:none;border-left:3px solid transparent;border-bottom:1px solid var(--rule);border-radius:0}
+.option:focus-visible{outline-offset:-4px}
+.option[aria-pressed=true]{background:#272e25;border-left-color:var(--lime)}
+.option:last-child{border-bottom:0}
+.option code{font-size:15px}
+.option small{grid-column:2/-1;color:var(--muted);font:13px var(--mono);overflow-wrap:anywhere}
+.option .number{font-size:13px;color:var(--lime)}
+.detailhead{gap:8px}
+.detailhead .tag{font-size:11px}
+.body{padding:18px 24px 22px}
+.lead{font-size:17px;margin:0 0 14px;overflow-wrap:anywhere}
+.lead strong{color:var(--lime);font-weight:600}
+.sub,.proof,.footnote,details{color:var(--muted);font-size:14px}
+.sub{margin:0}
+.bar{height:7px;background:#313639;overflow:hidden;border-radius:2px;margin:7px 0 11px}
+.bar i{display:block;height:100%;background:var(--lime)}
+.bar.alt i{background:var(--lilac)}
+.row b{font-weight:500;color:var(--ink)}
+.history{padding:19px 0 17px;border-top:1px solid var(--rule);margin-top:19px}
+#bands{display:grid;grid-template-rows:1fr 1fr;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;height:40px;margin:9px 0 4px}
+#bands i{position:relative;background:#34393c;border-radius:2px}
+#bands i.hit{background:var(--lime)}
+#bands i.hit:nth-child(even){background:var(--lilac)}
+#bands i.pick{outline:1px solid white;outline-offset:1px}
+#cursor{display:block;width:100%;height:10px;accent-color:var(--ink);cursor:ew-resize;margin:7px 0 11px}
+#readout{font:12px var(--mono);color:var(--muted);min-height:18px;overflow-wrap:anywhere}
+.proof{display:flex;gap:5px 8px;flex-wrap:wrap;align-items:center;margin:8px 0 0}
+.proof span{min-width:110px}
+.proof code{font-size:12px}
+.summary{padding:22px 0}
+.summary article{padding:22px 24px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}
+.metric{border-left:2px solid var(--rule);padding-left:16px}
+.metric:first-child{border-color:var(--lime)}
+.metric .number{display:block;font-size:26px;letter-spacing:-1px}
+.metric small{color:var(--muted);font-size:13px}
+details{margin-top:20px;padding:16px 2px;border-block:1px solid var(--rule)}
+summary{cursor:pointer;color:var(--ink)}
+details p{max-width:78ch}
+footer{font:12px var(--mono);color:var(--muted);padding-bottom:32px}
+[hidden]{display:none!important}
+@media(max-width:850px){.split{grid-template-columns:1fr}.hero{padding:32px 0}#weave{flex-basis:190px;min-width:140px}#choices{max-height:430px}}
+@media(max-width:620px){#weave{display:none}nav a{display:none}.option{padding:15px 12px;gap:7px 9px}.option code{font-size:13px}.option small{font-size:12px}.panel>h2,.detailhead,.body,.summary article{padding:15px}.metrics{grid-template-columns:1fr;gap:12px}.metric{display:flex;align-items:center;justify-content:space-between;gap:12px}.metric .number{font-size:20px}.metric small{text-align:right}.proof span{width:100%}nav{gap:7px}nav button{padding:7px 9px}#bands{gap:2px}}
+@media print{*{print-color-adjust:exact}button:not(.option),input,nav a{display:none}#choices{max-height:none}.panel{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><nav>
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path stroke="#d8fa72" d="M2 7h6c9 0 7 18 16 18h6M2 15h5c6 0 6 14 13 14" fill="none" stroke-width="4"/><path stroke="#b9afff" d="M2 25h5C16 25 14 7 24 7h6M16 25c4-4 4-10 10-10h4" fill="none" stroke-width="4"/></svg>Pairloom</div>
+<button id="lang"></button><button id="save">JSON ↓</button>
+<a href="https://github.com/yipingzhang169-sudo/git-pairloom" target="_blank" rel="noreferrer">GitHub ↗</a>
+</nav></header>
+<main>
+<section class="hero">
+<div><div class="eyebrow" id="mode"></div><h1 id="title"></h1><div class="chips" id="inputs"></div></div>
+<svg id="weave" viewBox="0 0 310 128" aria-hidden="true"></svg>
+</section>
+<section class="split" id="review">
+<article class="panel">
+<h2 class="row"><span id="list-title"></span><span class="id" id="count"></span></h2>
+<div id="choices"></div>
+</article>
+<article class="panel" id="detail">
+<div class="detailhead row"><h2 id="inspect"></h2><span class="tag right" id="sample-size"></span></div>
+<div class="body" aria-live="polite" aria-atomic="true">
+<p class="lead" id="lead"></p>
+<div class="row sub"><span id="when"></span><b class="number right" id="conditional"></b></div>
+<div class="bar"><i id="a-bar"></i></div>
+<div class="row sub"><span id="baseline"></span><b class="number right" id="prior"></b></div>
+<div class="bar alt"><i id="b-bar"></i></div>
+<div class="history">
+<div class="row tag"><span id="recent"></span><span class="right" id="direction"></span></div>
+<div id="bands" aria-hidden="true"></div>
+<input id="cursor" type="range" min="0" value="0">
+<div id="readout"></div>
+</div>
+<div class="proof" id="both"></div><div class="proof" id="miss"></div>
+</div>
+</article>
+</section>
+<p class="footnote" id="empty" hidden></p>
+<p class="footnote" id="unseen" hidden></p>
+<section class="summary">
+<article class="panel" id="replay">
+<h2 id="check"></h2><div class="metrics" id="metrics"></div><p class="sub" id="reason"></p>
+</article>
+<details><summary id="how"></summary><p id="formula"></p><p id="limits"></p></details>
+</section>
+</main>
+<footer><span id="foot"></span><span class="right">PAIRLOOM / 01</span></footer>
+<script id="payload" type="application/json">{"schema":1,"mode":"demo","paths":["src/fares.py","src/routes.py"],"unseen":[],"samples":72,"skipped":{},"min_joint":3,"max_files":18,"suggestions":[{"anchor":"src/fares.py","path":"tests/test_fares.py","joint":17,"anchor_count":18,"peer_count":17,"samples":72,"score":0.595223362278317,"together":["sample-67","sample-64","sample-61"],"apart":["sample-28"],"strip":[{"oid":"sample-25","mask":3},{"oid":"sample-26","mask":0},{"oid":"sample-27","mask":0},{"oid":"sample-28","mask":1},{"oid":"sample-29","mask":0},{"oid":"sample-30","mask":0},{"oid":"sample-31","mask":3},{"oid":"sample-32","mask":0},{"oid":"sample-33","mask":0},{"oid":"sample-34","mask":0},{"oid":"sample-35","mask":0},{"oid":"sample-36","mask":0},{"oid":"sample-37","mask":3},{"oid":"sample-38","mask":0},{"oid":"sample-39","mask":0},{"oid":"sample-40","mask":3},{"oid":"sample-41","mask":0},{"oid":"sample-42","mask":0},{"oid":"sample-43","mask":3},{"oid":"sample-44","mask":0},{"oid":"sample-45","mask":0},{"oid":"sample-46","mask":0},{"oid":"sample-47","mask":0},{"oid":"sample-48","mask":0},{"oid":"sample-49","mask":3},{"oid":"sample-50","mask":0},{"oid":"sample-51","mask":0},{"oid":"sample-52","mask":3},{"oid":"sample-53","mask":0},{"oid":"sample-54","mask":0},{"oid":"sample-55","mask":3},{"oid":"sample-56","mask":0},{"oid":"sample-57","mask":0},{"oid":"sample-58","mask":0},{"oid":"sample-59","mask":0},{"oid":"sample-60","mask":0},{"oid":"sample-61","mask":3},{"oid":"sample-62","mask":0},{"oid":"sample-63","mask":0},{"oid":"sample-64","mask":3},{"oid":"sample-65","mask":0},{"oid":"sample-66","mask":0},{"oid":"sample-67","mask":3},{"oid":"sample-68","mask":0},{"oid":"sample-69","mask":0},{"oid":"sample-70","mask":0},{"oid":"sample-71","mask":0},{"oid":"sample-72","mask":0}]},{"anchor":"src/routes.py","path":"tests/test_routes.py","joint":10,"anchor_count":12,"peer_count":10,"samples":72,"score":0.5189236472160275,"together":["sample-69","sample-63","sample-57"],"apart":["sample-45","sample-09"],"strip":[{"oid":"sample-25","mask":0},{"oid":"sample-26","mask":0},{"oid":"sample-27","mask":3},{"oid":"sample-28","mask":0},{"oid":"sample-29","mask":0},{"oid":"sample-30","mask":0},{"oid":"sample-31","mask":0},{"oid":"sample-32","mask":0},{"oid":"sample-33","mask":3},{"oid":"sample-34","mask":0},{"oid":"sample-35","mask":0},{"oid":"sample-36","mask":0},{"oid":"sample-37","mask":0},{"oid":"sample-38","mask":0},{"oid":"sample-39","mask":3},{"oid":"sample-40","mask":0},{"oid":"sample-41","mask":0},{"oid":"sample-42","mask":0},{"oid":"sample-43","mask":0},{"oid":"sample-44","mask":0},{"oid":"sample-45","mask":1},{"oid":"sample-46","mask":0},{"oid":"sample-47","mask":0},{"oid":"sample-48","mask":0},{"oid":"sample-49","mask":0},{"oid":"sample-50","mask":0},{"oid":"sample-51","mask":3},{"oid":"sample-52","mask":0},{"oid":"sample-53","mask":0},{"oid":"sample-54","mask":0},{"oid":"sample-55","mask":0},{"oid":"sample-56","mask":0},{"oid":"sample-57","mask":3},{"oid":"sample-58","mask":0},{"oid":"sample-59","mask":0},{"oid":"sample-60","mask":0},{"oid":"sample-61","mask":0},{"oid":"sample-62","mask":0},{"oid":"sample-63","mask":3},{"oid":"sample-64","mask":0},{"oid":"sample-65","mask":0},{"oid":"sample-66","mask":0},{"oid":"sample-67","mask":0},{"oid":"sample-68","mask":0},{"oid":"sample-69","mask":3},{"oid":"sample-70","mask":0},{"oid":"sample-71","mask":0},{"oid":"sample-72","mask":0}]},{"anchor":"src/fares.py","path":"fixtures/zones.json","joint":11,"anchor_count":18,"peer_count":14,"samples":72,"score":0.2661052122709946,"together":["sample-64","sample-61","sample-52"],"apart":["sample-67","sample-55","sample-43"],"strip":[{"oid":"sample-25","mask":3},{"oid":"sample-26","mask":0},{"oid":"sample-27","mask":0},{"oid":"sample-28","mask":1},{"oid":"sample-29","mask":0},{"oid":"sample-30","mask":0},{"oid":"sample-31","mask":1},{"oid":"sample-32","mask":0},{"oid":"sample-33","mask":0},{"oid":"sample-34","mask":0},{"oid":"sample-35","mask":0},{"oid":"sample-36","mask":0},{"oid":"sample-37","mask":3},{"oid":"sample-38","mask":0},{"oid":"sample-39","mask":0},{"oid":"sample-40","mask":3},{"oid":"sample-41","mask":0},{"oid":"sample-42","mask":0},{"oid":"sample-43","mask":1},{"oid":"sample-44","mask":0},{"oid":"sample-45","mask":0},{"oid":"sample-46","mask":0},{"oid":"sample-47","mask":0},{"oid":"sample-48","mask":2},{"oid":"sample-49","mask":3},{"oid":"sample-50","mask":0},{"oid":"sample-51","mask":0},{"oid":"sample-52","mask":3},{"oid":"sample-53","mask":0},{"oid":"sample-54","mask":0},{"oid":"sample-55","mask":1},{"oid":"sample-56","mask":0},{"oid":"sample-57","mask":0},{"oid":"sample-58","mask":0},{"oid":"sample-59","mask":0},{"oid":"sample-60","mask":0},{"oid":"sample-61","mask":3},{"oid":"sample-62","mask":0},{"oid":"sample-63","mask":0},{"oid":"sample-64","mask":3},{"oid":"sample-65","mask":0},{"oid":"sample-66","mask":0},{"oid":"sample-67","mask":1},{"oid":"sample-68","mask":0},{"oid":"sample-69","mask":0},{"oid":"sample-70","mask":0},{"oid":"sample-71","mask":0},{"oid":"sample-72","mask":2}]},{"anchor":"src/fares.py","path":"docs/tickets.md","joint":9,"anchor_count":18,"peer_count":12,"samples":72,"score":0.18875304142171254,"together":["sample-61","sample-55","sample-49"],"apart":["sample-67","sample-64","sample-52"],"strip":[{"oid":"sample-25","mask":3},{"oid":"sample-26","mask":0},{"oid":"sample-27","mask":0},{"oid":"sample-28","mask":1},{"oid":"sample-29","mask":0},{"oid":"sample-30","mask":0},{"oid":"sample-31","mask":3},{"oid":"sample-32","mask":0},{"oid":"sample-33","mask":0},{"oid":"sample-34","mask":0},{"oid":"sample-35","mask":0},{"oid":"sample-36","mask":2},{"oid":"sample-37","mask":3},{"oid":"sample-38","mask":0},{"oid":"sample-39","mask":0},{"oid":"sample-40","mask":1},{"oid":"sample-41","mask":0},{"oid":"sample-42","mask":0},{"oid":"sample-43","mask":1},{"oid":"sample-44","mask":0},{"oid":"sample-45","mask":0},{"oid":"sample-46","mask":0},{"oid":"sample-47","mask":0},{"oid":"sample-48","mask":0},{"oid":"sample-49","mask":3},{"oid":"sample-50","mask":0},{"oid":"sample-51","mask":0},{"oid":"sample-52","mask":1},{"oid":"sample-53","mask":0},{"oid":"sample-54","mask":0},{"oid":"sample-55","mask":3},{"oid":"sample-56","mask":0},{"oid":"sample-57","mask":0},{"oid":"sample-58","mask":0},{"oid":"sample-59","mask":0},{"oid":"sample-60","mask":2},{"oid":"sample-61","mask":3},{"oid":"sample-62","mask":0},{"oid":"sample-63","mask":0},{"oid":"sample-64","mask":1},{"oid":"sample-65","mask":0},{"oid":"sample-66","mask":0},{"oid":"sample-67","mask":1},{"oid":"sample-68","mask":0},{"oid":"sample-69","mask":0},{"oid":"sample-70","mask":0},{"oid":"sample-71","mask":0},{"oid":"sample-72","mask":0}]}],"replay":{"trials":54,"offered":50,"hits":50,"frequent_hits":35,"k":5,"commits":22}}</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const data = JSON.parse($('payload').textContent);
+const set = (id, value) => { $(id).textContent = value; };
+const el = (kind, text, cls='') => {
+  const node = document.createElement(kind);
+  node.textContent = text;
+  node.className = cls;
+  return node;
+};
+let zh = navigator.language.startsWith('zh'), selected = 0;
+const t = (en, cn) => zh ? cn : en;
+const pct = rate => (rate*100).toFixed(1) + '%';
+const number = n => String(n).padStart(2, '0');
+const pathNode = name => el('code', name);
+const demo = data.mode === 'demo';
+function weave() {
+  const svg = $('weave');
+  for (let i=0;i<24;i++) {
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    const a = i*4+17, b = (23-i)*4+17;
+    path.setAttribute('d','M 1 '+a+' C 88 '+a+',69 '+b+',152 '+b+' S 228 '+a+',309 '+a);
+    path.setAttribute('stroke', i<12 ? '#d8fa72' : '#b9afff');
+    path.setAttribute('stroke-width','1.65');
+    path.setAttribute('fill','none');
+    svg.append(path);
+  }
+}
+function read(index) {
+  const event = data.suggestions[selected].strip[index];
+  [...$('bands').children].forEach((node,i)=>node.classList.toggle('pick',Math.floor(i/2)===index));
+  const label = [t('Neither','均未改动'),t('Input only','只改输入文件'),t('Companion only','只改关联文件'),t('Both changed','共同改动')][event.mask];
+  set('readout', event.oid.slice(0,12)+'  ·  '+label);
+  $('cursor').setAttribute('aria-valuetext',$('readout').textContent);
+}
+function proof(id,label,oids) {
+  $(id).replaceChildren(el('span',label),...oids.map(oid=>el('code',oid.slice(0,12))));
+  if (!oids.length) $(id).append(t('None','无'));
+}
+function inspect(i) {
+  selected = i;
+  const row = data.suggestions[i];
+  [...$('choices').children].forEach((button,index)=>button.setAttribute('aria-pressed',String(index===i)));
+  set('inspect',t('Evidence','历史证据')+' / '+number(i+1));
+  set('sample-size',data.samples+t(' commits',' 次有效提交'));
+  $('lead').replaceChildren(pathNode(row.anchor), t(' changed alongside ',' 与 '), pathNode(row.path),
+    t(' in ',' 共同改动了 '),el('strong',row.joint+' / '+row.anchor_count), t(' edits.',' 次。'));
+  set('when',t('When the input changed','输入文件有改动时'));
+  set('baseline',t('Across all eligible commits','全部有效提交中'));
+  for (const [id,bar,value] of [['conditional','a-bar',row.joint/row.anchor_count],['prior','b-bar',row.peer_count/row.samples]]) {
+    set(id,pct(value)); $(bar).style.width=pct(value);
+  }
+  set('recent',t('Last ','最近 ')+row.strip.length+t(' · input / companion',' 次 · 上为输入，下为关联'));
+  set('direction',t('Old → new','旧 → 新'));
+  $('bands').replaceChildren();
+  row.strip.forEach((event,index)=>{
+    for (const bit of [1,2]) {
+      const tile = el('i','',event.mask & bit ? 'hit' : '');
+      tile.addEventListener('pointerenter',()=>{ $('cursor').value=index; read(index); });
+      tile.addEventListener('click',()=>{ $('cursor').value=index; read(index); });
+      $('bands').append(tile);
+    }
+  });
+  $('cursor').max=row.strip.length-1;
+  $('cursor').value=row.strip.length-1;
+  $('cursor').setAttribute('aria-label',t('Inspect past edits','按提交查看记录'));
+  read(row.strip.length-1);
+  proof('both',t('Together','共同改动'),row.together);
+  proof('miss',t('Input only','仅输入改动'),row.apart);
+}
+function render() {
+  document.documentElement.lang=zh?'zh':'en';
+  const replay = data.mode==='replay', stats=data.replay;
+  set('lang',t('中文','EN'));
+  set('mode',demo?t('Sample report  /  fictional transit app','示例报告  /  虚构公交应用'):
+    ({paths:t('Path review','指定文件'),working:t('Tracked changes','工作区改动'),staged:t('Staged changes','暂存区改动'),replay:t('Historical replay','历史回放')})[data.mode]);
+  set('title',replay?t('How often did it help?','回放能找回多少文件？'):t('What might be missing?','还有哪些文件值得核对？'));
+  $('inputs').replaceChildren(el('span',replay?data.samples+t(' eligible commits',' 次有效提交'):t('Reviewing','本次改动')), ...data.paths.map(pathNode));
+  $('review').hidden=!data.suggestions.length;
+  set('list-title',t('Files to review','建议核对'));
+  set('count',number(data.suggestions.length)+t(' files',' 个文件'));
+  $('choices').replaceChildren();
+  data.suggestions.forEach((row,i)=>{
+    const button=el('button','','option');
+    button.append(el('span',number(i+1),'id'),pathNode(row.path),
+      el('span','+'+(100*row.score).toFixed(1)+t(' pp',' 点'),'number'),
+      el('small','↳ '+row.anchor));
+    button.onclick=()=>inspect(i);
+    $('choices').append(button);
+  });
+  if (data.suggestions.length) inspect(selected);
+  $('unseen').hidden=!data.unseen.length;
+  set('unseen',t('No prior edits for ','暂无历史记录的文件有 ')+data.unseen.join(', '));
+  $('empty').hidden=!!data.suggestions.length||replay;
+  set('empty',t('No companion cleared both the support and score thresholds.','没有关联文件同时达到次数与分数门槛。'));
+  $('replay').hidden=!replay&&!stats.trials;
+  set('check',t('Historical replay','按时间回放')+'  /  Top '+stats.k);
+  $('metrics').replaceChildren();
+  if (stats.trials) {
+    for (const [label,count] of [[t('Recovered by Pairloom','Pairloom 找回'),stats.hits],[t('Recovered by frequency','按频率找回'),stats.frequent_hits],[t('Trials with suggestions','有建议的试验'),stats.offered]]) {
+      const item=el('div','','metric');
+      item.append(el('span',count+' / '+stats.trials,'number'),el('small',label));
+      $('metrics').append(item);
+    }
+  }
+  set('reason',!stats.trials?t('No eligible multi-file edits.','没有可回放的多文件改动。'):
+    (demo?t('Synthetic example. ','虚构示例。'):'')+
+    t('Across '+stats.commits+' multi-file commits, hide each edited file once and rank it using only earlier commits. A hit means the file made the top '+stats.k+'.',
+      '从 '+stats.commits+' 次多文件提交中逐个隐藏文件，仅用更早的历史预测。若目标进入前 '+stats.k+' 名则算找回。'));
+  set('how',t('How to read the scores','分数怎么读'));
+  set('formula',t('The score in percentage points is a conservative estimate of co-edit frequency (90% one-sided Wilson lower bound) minus the companion’s overall edit rate. A file must appear together at least '+data.min_joint+' times and beat its background rate. The strongest input wins.',
+    '分数按百分点计算，等于共同改动比例的保守估计（单侧 90% Wilson 下界）减去关联文件平时的改动比例。至少共同出现 '+data.min_joint+' 次且分数为正才推荐，多个输入取最强一项。'));
+  set('limits',t('Root commits, empty commits and edits touching more than '+data.max_files+' files are excluded. Correlation is a prompt to check. It cannot establish a missing edit.',
+    '跳过初始提交、空提交和超过 '+data.max_files+' 个文件的改动。关联性仅供检查，无法证明存在漏改。'));
+  set('foot',demo?t('Synthetic data · No repository connected','虚构数据 · 未连接真实仓库'):t('Local report · Check paths before sharing','本地报告 · 分享前请检查路径'));
+}
+$('lang').onclick=()=>{zh=!zh;render();};
+$('cursor').oninput=event=>read(Number(event.target.value));
+$('save').onclick=()=>{
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  link.download='pairloom.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+weave();render();
+</script>
+</body>
+</html>
