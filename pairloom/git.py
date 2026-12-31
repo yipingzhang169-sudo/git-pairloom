@@ -152,6 +152,10 @@ def pending(repo: Path, working: bool = False) -> tuple[Change, ...]:
     args = () if working else ("--cached",)
     fields = _fields(_read(repo, "diff", *args, *_DIFF, "HEAD", "--"))
     results = tuple(_change(status, fields) for status in fields)
-    if any(change.status == "U" for change in results):
+    # A worktree diff against HEAD can report conflicted files as ordinary
+    # modifications. The index still records the unresolved stages.
+    if any(change.status == "U" for change in results) or (
+        working and _read(repo, "ls-files", "--unmerged", "-z", "--")
+    ):
         raise GitError("Resolve unmerged paths before reviewing changes.")
     return results

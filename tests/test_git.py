@@ -106,6 +106,24 @@ class LiveRepo(unittest.TestCase):
         self.assertFalse(pending(self.repo))
         self.assertEqual(pending(self.repo, working=True)[0].path, "new name")
 
+    def test_unresolved_merge_blocks_both_review_modes(self):
+        self.git("checkout", "-qb", "feature")
+        self.file("old name", "incoming\n")
+        self.commit()
+        self.git("checkout", "-q", "main")
+        self.file("old name", "current\n")
+        self.commit()
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.git("merge", "feature")
+        self.assertTrue(self.git("ls-files", "--unmerged"))
+        for working in (False, True):
+            with self.subTest(working=working), self.assertRaisesRegex(GitError, "unmerged"):
+                pending(self.repo, working=working)
+        self.file("old name", "resolved\n")
+        self.git("add", "old name")
+        for working in (False, True):
+            self.assertEqual(pending(self.repo, working=working)[0].path, "old name")
+
     def test_cli_end_to_end(self):
         from pairloom.cli import parser, run
 

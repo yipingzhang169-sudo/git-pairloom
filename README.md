@@ -30,6 +30,8 @@ pairloom replay --repo ../app --last 80 --top 3 --html check.html
 
 Explicit paths start at the repository root. Run from the project you want to review or pass `--repo`. The default review reads the index, so stage a change first. Untracked files are outside the model.
 
+Both staged and `--working` reviews stop on unresolved merges. Resolve each conflict and mark it with `git add` or `git rm` before retrying.
+
 ## Why believe a suggestion?
 
 In the fictional transit example, a test changed alongside the fare engine **17 of 18** times. Across all eligible commits, that test changed **17 of 72** times. A conservative estimate of the first rate minus the second gives a **+59.5 percentage point** score. The report also shows `sample-28`, an edit that broke the pattern.
